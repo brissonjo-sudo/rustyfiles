@@ -5,9 +5,9 @@ name: Build cache
 # A run can restore a cache of its own branch or tag, or of the default branch: a release tag never sees the cache of the tag
 # before it, and a pull request saved one only it could use. So every CI run and every release compiled all the dependencies
 # from nothing. Those now only read (save-if: false), and this workflow keeps one cache per build on main: "test" (cargo test's
-# debug build), "release-x64" and "release-arm64". The workspace's own crates are never cached, so a cache only goes stale when
-# the dependencies or the toolchain change: Cargo.lock and the manifests on a push, a new stable Rust on the daily run. When
-# the cache for the current state already exists, a job ends after looking it up.
+# debug build), "release-x64", "release-arm64" and "check-arm64" (the ARM64 check of pull requests). The workspace's own crates
+# are never cached, so a cache only goes stale when the dependencies or the toolchain change: Cargo.lock and the manifests on a
+# push, a new stable Rust on the daily run. When the cache for the current state already exists, a job ends after looking it up.
 on:
   push:
     branches: [main]
@@ -44,6 +44,9 @@ jobs:
           - key: release-arm64
             rust-target: aarch64-pc-windows-msvc
             build: cargo build --release --locked --target aarch64-pc-windows-msvc -p rf-app -p rf-dialog -p rf-shellguard -p rf-elevate
+          - key: check-arm64
+            rust-target: aarch64-pc-windows-msvc
+            build: cargo check --release --locked --target aarch64-pc-windows-msvc -p rf-app -p rf-dialog -p rf-shellguard -p rf-elevate -p rf-launcher
     steps:
       - uses: actions/checkout@v4
       - name: Rust

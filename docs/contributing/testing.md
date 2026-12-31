@@ -41,7 +41,7 @@ On Windows, run `.\scripts\cargo-guard.cmd test -p rf-app -p rf-win -p rf-core` 
 .\scripts\cargo-guard.cmd build --release --locked --target aarch64-pc-windows-msvc -p rf-app -p rf-dialog -p rf-shellguard -p rf-elevate -p rf-launcher
 ```
 
-The ARM64 job cross-compiles with the target installed and clang available. It does not run ARM64 tests. CI also checks dependency advisories, licences, sources and bans. On Linux use the development packages listed in the Linux app job and run the corresponding checks there.
+The ARM64 job cross-compiles with the target installed and clang available. It does not run ARM64 tests. On a pull request it only runs `cargo check`, so an ARM64 link error shows when CI is run by hand or at release. CI also checks dependency advisories, licences, sources and bans. On Linux use the development packages listed in the Linux app job and run the corresponding checks there.
 
 ```sh
 scripts/cargo-guard.sh check --locked -p rf-linux --target x86_64-unknown-linux-gnu

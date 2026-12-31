@@ -42,7 +42,9 @@ jobs:
         run: cargo build --release -p rf-app -p rf-dialog
 
   build-arm64:
-    # Windows on ARM: cross-compiled on the x64 runner, so it is built but not tested (the tests above cover the shared code).
+    # Windows on ARM: cross-compiled on the x64 runner, so it is not tested there (the tests above cover the shared code).
+    # A pull request only checks that the code compiles for ARM64: the release build took about 18 minutes, most often the last
+    # job of a run to finish. A run by hand (Actions > CI > Run workflow) builds the programs and keeps them to try.
     # ring needs clang for this target; the runner image has LLVM on its PATH.
     runs-on: windows-latest
     steps:
@@ -52,11 +54,16 @@ jobs:
           targets: aarch64-pc-windows-msvc
       - uses: Swatinem/rust-cache@v2
         with:
-          shared-key: release-arm64
+          shared-key: ${{ github.event_name == 'pull_request' && 'check-arm64' || 'release-arm64' }}
           save-if: false
+      - name: Check (ARM64)
+        if: github.event_name == 'pull_request'
+        run: cargo check --release --locked --target aarch64-pc-windows-msvc -p rf-app -p rf-dialog -p rf-shellguard -p rf-elevate -p rf-launcher
       - name: Release build (ARM64)
+        if: github.event_name != 'pull_request'
         run: cargo build --release --locked --target aarch64-pc-windows-msvc -p rf-app -p rf-dialog -p rf-shellguard -p rf-elevate -p rf-launcher
       - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
           name: rustyfiles-arm64
           path: |
