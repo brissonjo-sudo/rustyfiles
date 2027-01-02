@@ -1,0 +1,132 @@
+name: Trial of the translation gate (publishes nothing)
+on:
+  push:
+    branches: [claude/essai-verrou-traductions]
+permissions:
+  contents: read
+jobs:
+  stable-missing:
+    runs-on: ubuntu-latest
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare
+        run: python3 .github/essai.py none
+      - name: Every text is translated
+        env:
+          TAG: v9.9.9
+        run: |
+          behind=0
+          python3 scripts/i18n_source.py --check || behind=1
+          python3 scripts/i18n_check.py || behind=1
+          if [ "$behind" = 0 ]; then exit 0; fi
+          case "$TAG" in
+            *-*) echo "::warning::Some texts are not translated yet. Translate them before the release." ;;
+            *) echo "::error::Some texts are not translated. Run scripts/i18n_source.py, translate what scripts/i18n_todo.py lists, and tag again."; exit 1 ;;
+          esac
+
+  stable-missing-build:
+    needs: stable-missing
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "the build would start"
+  beta-missing:
+    runs-on: ubuntu-latest
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare
+        run: python3 .github/essai.py none
+      - name: Every text is translated
+        env:
+          TAG: v9.9.9-beta.1
+        run: |
+          behind=0
+          python3 scripts/i18n_source.py --check || behind=1
+          python3 scripts/i18n_check.py || behind=1
+          if [ "$behind" = 0 ]; then exit 0; fi
+          case "$TAG" in
+            *-*) echo "::warning::Some texts are not translated yet. Translate them before the release." ;;
+            *) echo "::error::Some texts are not translated. Run scripts/i18n_source.py, translate what scripts/i18n_todo.py lists, and tag again."; exit 1 ;;
+          esac
+
+  beta-missing-build:
+    needs: beta-missing
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "the build would start"
+  stable-complete:
+    runs-on: ubuntu-latest
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare
+        run: python3 .github/essai.py complete
+      - name: Every text is translated
+        env:
+          TAG: v9.9.9
+        run: |
+          behind=0
+          python3 scripts/i18n_source.py --check || behind=1
+          python3 scripts/i18n_check.py || behind=1
+          if [ "$behind" = 0 ]; then exit 0; fi
+          case "$TAG" in
+            *-*) echo "::warning::Some texts are not translated yet. Translate them before the release." ;;
+            *) echo "::error::Some texts are not translated. Run scripts/i18n_source.py, translate what scripts/i18n_todo.py lists, and tag again."; exit 1 ;;
+          esac
+
+  stable-complete-build:
+    needs: stable-complete
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "the build would start"
+  stable-no-french:
+    runs-on: ubuntu-latest
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare
+        run: python3 .github/essai.py no-french
+      - name: Every text is translated
+        env:
+          TAG: v9.9.9
+        run: |
+          behind=0
+          python3 scripts/i18n_source.py --check || behind=1
+          python3 scripts/i18n_check.py || behind=1
+          if [ "$behind" = 0 ]; then exit 0; fi
+          case "$TAG" in
+            *-*) echo "::warning::Some texts are not translated yet. Translate them before the release." ;;
+            *) echo "::error::Some texts are not translated. Run scripts/i18n_source.py, translate what scripts/i18n_todo.py lists, and tag again."; exit 1 ;;
+          esac
+
+  stable-no-french-build:
+    needs: stable-no-french
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "the build would start"
+  stable-no-count:
+    runs-on: ubuntu-latest
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare
+        run: python3 .github/essai.py no-count
+      - name: Every text is translated
+        env:
+          TAG: v9.9.9
+        run: |
+          behind=0
+          python3 scripts/i18n_source.py --check || behind=1
+          python3 scripts/i18n_check.py || behind=1
+          if [ "$behind" = 0 ]; then exit 0; fi
+          case "$TAG" in
+            *-*) echo "::warning::Some texts are not translated yet. Translate them before the release." ;;
+            *) echo "::error::Some texts are not translated. Run scripts/i18n_source.py, translate what scripts/i18n_todo.py lists, and tag again."; exit 1 ;;
+          esac
+
+  stable-no-count-build:
+    needs: stable-no-count
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "the build would start"
