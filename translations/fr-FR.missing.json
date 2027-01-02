@@ -334,5 +334,7 @@
  "64918253": "le fichier est bien plus volumineux qu'un fichier de thème : il n'a pas été installé",
  "1aefa43d": "theme.toml n'est pas du texte",
  "58878a88": "theme.toml ne contient aucun paramètre valide de couleur ou de police",
- "2cc3e9c3": "aucun thème de ce nom"
+ "2cc3e9c3": "aucun thème de ce nom",
+ "a03317f4": "Un clic copie seulement, sans coller",
+ "f52fce29": "Cliquer sur un élément de l'historique du presse-papiers le copie seulement ; rien n'est collé et le panneau reste ouvert."
 }
